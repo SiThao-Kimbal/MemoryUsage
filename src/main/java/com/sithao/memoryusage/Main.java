@@ -20,11 +20,10 @@ public class Main implements FeatureEntryPoint {
         long used;
         long total;
         long max;
-
-        while(true){
+                
             nowTime = System.currentTimeMillis();
 
-            if (Math.abs(nowTime - lastCheck) >= 1000L) {
+            
                 rt = Runtime.getRuntime();
                 System.gc();   // collect dead objects first
 
@@ -34,15 +33,22 @@ public class Main implements FeatureEntryPoint {
 
                 lastCheck = nowTime;
                 System.out.println("******** Heap used=" + used + " / total=" + total + " / max=" + max);
-            }
+            
 
             try{
-                Thread.sleep(50);
+                Thread.sleep(5000);
             } catch (InterruptedException e){
                 System.out.println(e);
             }
 
-        }        
+            rt = Runtime.getRuntime();
+                System.gc();   // collect dead objects first
+
+                used  = rt.totalMemory() - rt.freeMemory();
+                total = rt.totalMemory();
+                max   = rt.maxMemory();
+                
+                System.out.println("******** Heap used=" + used + " / total=" + total + " / max=" + max);        
     }
 
     public void stop() {
