@@ -1,0 +1,6 @@
+name=memoryusage
+entryPoint=com.sithao.memoryusage.Main
+types=* 
+version=1.0.0
+description=memoryusage
+author=SiThao

@@ -1,0 +1,10 @@
+{
+  "permissions":{
+    "ej.service.ServicePermission":{
+      "*":[]
+    },
+    "@T:java.io.FilePermission@": {
+      "*": []
+    }
+  }
+}
